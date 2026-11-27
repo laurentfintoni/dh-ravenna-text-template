@@ -9,17 +9,12 @@ title: Corpus
 > Describe your corpus in two or three sentences. The table below is built automatically from the file `_data/corpus.csv`: edit that file, not this page.
 
 {% assign txts = site.static_files | where_exp: "f", "f.path contains '/corpus/'" | where: "extname", ".txt" %}
-{% assign records = site.static_files | where_exp: "f", "f.path contains '/corpus/'" | where: "name", "records.csv" | first %}
 
 ## Open the corpus in Voyant
 
 {% if txts.size > 0 %}
 {% capture voyant_files %}{{ site.voyant }}/?{% for f in txts %}input={{ f.path | absolute_url | url_encode }}{% unless forloop.last %}&{% endunless %}{% endfor %}{% endcapture %}
 - [Open the {{ txts.size }} text files in Voyant]({{ voyant_files }}): one document per file in the `corpus` folder.
-{% endif %}
-{% if records %}
-{% capture voyant_records %}{{ site.voyant }}/?input={{ records.path | absolute_url | url_encode }}&inputFormat=CSV&tableDocuments=rows&tableTitle=2&tableContent=3{% endcapture %}
-- [Open the records table in Voyant]({{ voyant_records }}): one document per row of `corpus/records.csv`.
 {% endif %}
 
 These links only work on the published site, not in a preview. Voyant reads the texts directly from this site each time, so the corpus stays here, with your project.

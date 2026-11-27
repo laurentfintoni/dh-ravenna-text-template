@@ -8,7 +8,7 @@ This template lets you create a small website to display your text analysis in t
 
 It includes two pages: the essay page, where you tell your story by presenting your analysis (wordclouds, statistics etc.) and a corpus page that lists the texts you used and lets anyone open them in Voyant with one click. 
 
-The CSV file located at `corpus/records.csv` is your data table, which you must combine with the data you have decided to extract from your objects of study. See [slides for lessons 05-08](https://github.com/laurentfintoni/dh-ravenna-26-27/tree/main/lessons) for more information. 
+The CSV file located at `_data/corpus.csv` is your data table, which you must combine with the data you have decided to extract from your objects of study. See [slides for lessons 05-08](https://github.com/laurentfintoni/dh-ravenna-26-27/tree/main/lessons) for more information. 
 
 You do not need anything else but you can absolutely add things if you want. Lesson 10 will offer some ideas. 
 
@@ -33,20 +33,16 @@ The template is pre-loaded with placeholder texts. **Replace them with your own.
 | `figures/` | Images for the essay | Yes |
 | `_config.yml` | Title, description and authors of the site | Once |
 
-## Your corpus: choose one of two shapes
+## Your corpus: one file per text
 
-**A. One file per text.** For longer texts such as letters, chapters or articles.
+Each text in your corpus is one plain text file in the `corpus` folder. This works for longer texts such as letters, chapters or articles, and for short ones such as catalogue records or archival descriptions.
 
 - Save each text as a plain text file (`.txt`, UTF-8) with a short name without spaces: `text01.txt`, `text02.txt`.
 - Upload them to the `corpus` folder: **Add file → Upload files**.
-- Delete the placeholder files and `corpus/records.csv`.
+- Delete the placeholder files.
+- Add one row per text to `_data/corpus.csv`, with the file name in the `filename` column.
 
-**B. One table of short records.** For short texts that already sit in a table, such as catalogue records or archival descriptions.
-
-- Use `corpus/records.csv`. One row is one text. Keep the first three columns in this order: `objectid`, `title`, `text`. You can add more columns after them.
-- Delete the placeholder `.txt` files.
-
-Aim for 10–15 texts or records. The corpus page shows a Voyant link for whichever shape it finds.
+Aim for 10–15 texts. The corpus page builds the Voyant link from the files it finds in the `corpus` folder.
 
 ## Columns in the text template 
 
