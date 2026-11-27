@@ -68,6 +68,14 @@ This is what each existing column 'does' and how you can use them. Remember ever
 | `rights` | The licence or rights statement |
 | `text_origin` | How you got the text: existing transcription, OCR, typed by hand, generated with an AI tool. If you corrected it, say so |
 
+Every column of `_data/corpus.csv` is shown in the table on the Corpus page, in the same order as in the file, with the column name as its label. Only `filename` and `source_url` are not shown as columns: they turn the title and the source into links.
+
+- **Add your own columns** after the existing ones, following your metadata model. They appear on the Corpus page automatically.
+- **Name each column the way you want its label to read.** Underscores are shown as spaces and the first letter is capitalised, so `text_origin` reads "Text origin".
+- **You can delete columns you don't need**, but keep `objectid` (your identifier), `title`, and `filename` (it links each title to its text file).
+- **To keep a column off the page**, start its name with `_`, for example `_notes`. Use this for working notes.
+- **Web addresses** (starting with `http`) are shown as links.
+
 ## Editing the data table
 
 The safest way to edit it:

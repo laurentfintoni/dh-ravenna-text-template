@@ -26,22 +26,22 @@ These links only work on the published site, not in a preview. Voyant reads the 
 
 ## Documents
 
+{% comment %}
+Every column of _data/corpus.csv is shown, in file order, with its header as the label
+(underscores become spaces, first letter capitalised). Exceptions: filename and source_url
+are used as links on title and source; columns whose name starts with _ are hidden.
+{% endcomment %}
+{% assign first_row = site.data.corpus | first %}
+{% assign skip = "filename,source_url" | split: "," %}
+<div style="overflow-x: auto;">
 <table>
   <thead>
-    <tr><th>ID</th><th>Title</th><th>Creator</th><th>Date</th><th>Language</th><th>Source</th><th>Rights</th><th>Text origin</th></tr>
+    <tr>{% for pair in first_row %}{% assign key = pair[0] %}{% assign k0 = key | slice: 0 %}{% unless skip contains key or k0 == "_" %}<th>{% if key == "objectid" %}ID{% else %}{% assign label = key | replace: "_", " " %}{{ label | slice: 0 | upcase }}{{ label | slice: 1, 200 }}{% endif %}</th>{% endunless %}{% endfor %}</tr>
   </thead>
   <tbody>
   {% for d in site.data.corpus %}
-    <tr>
-      <td>{{ d.objectid }}</td>
-      <td>{% if d.filename and d.filename != "" %}<a href="corpus/{{ d.filename }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td>
-      <td>{{ d.creator }}</td>
-      <td>{{ d.date }}</td>
-      <td>{{ d.language }}</td>
-      <td>{% if d.source_url and d.source_url != "" %}<a href="{{ d.source_url }}">{{ d.source }}</a>{% else %}{{ d.source }}{% endif %}</td>
-      <td>{{ d.rights }}</td>
-      <td>{{ d.text_origin }}</td>
-    </tr>
+    <tr>{% for pair in d %}{% assign key = pair[0] %}{% assign v = pair[1] | strip %}{% assign k0 = key | slice: 0 %}{% assign v4 = v | slice: 0, 4 %}{% unless skip contains key or k0 == "_" %}<td>{% if key == "title" and d.filename and d.filename != "" %}<a href="corpus/{{ d.filename }}">{{ v }}</a>{% elsif key == "source" and d.source_url and d.source_url != "" %}<a href="{{ d.source_url }}">{{ v }}</a>{% elsif v4 == "http" %}<a href="{{ v }}">{{ v }}</a>{% else %}{{ v }}{% endif %}</td>{% endunless %}{% endfor %}</tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
