@@ -1,0 +1,11 @@
+# Site settings. Edit only the text after each colon.
+# Keep the space after the colon, and keep the quotation marks.
+title: "Your project title"
+description: "One sentence about your project"
+authors: "Name Surname, Name Surname"
+
+# Do not edit below this line
+theme: jekyll-theme-minimal
+voyant: "https://voyant-tools.org"
+exclude:
+  - README.md

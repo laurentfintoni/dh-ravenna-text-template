@@ -1,0 +1,4 @@
+objectid,filename,title,creator,date,language,description,subject,source,source_url,wikidata,rights,text_origin
+text01,text01.txt,Placeholder text one,Creator name,1900,en,One sentence about this document,placeholder,Where the text comes from,,,Public domain,existing transcription
+text02,text02.txt,Placeholder text two,Creator name,1910,en,One sentence about this document,placeholder,Where the text comes from,,,Public domain,"OCR, corrected by hand"
+text03,text03.txt,Placeholder text three,Creator name,1920,en,One sentence about this document,placeholder,Where the text comes from,,,Public domain,typed by hand
