@@ -4,9 +4,9 @@ This repo is the template for the text analysis track for the Digital Humanities
 
 ## Overview
 
-This template lets you create a small website to display your text analysis in the form of an essay.  
+This template lets you create a small website to display your text analysis, either as an essay or as a scrolling story (see "Choose a storytelling shape" below).  
 
-It includes two pages: the essay page, where you tell your story by presenting your analysis (wordclouds, statistics etc.) and a corpus page that lists the texts you used and lets anyone open them in Voyant with one click. 
+It includes two pages: the home page, where you tell your story by presenting your analysis (wordclouds, statistics etc.), and a corpus page that lists the texts you used and lets anyone open them in Voyant with one click. 
 
 The CSV file located at `_data/corpus.csv` is your data table, which you must combine with the data you have decided to extract from your objects of study. See [slides for lessons 05-08](https://github.com/laurentfintoni/dh-ravenna-26-27/tree/main/lessons) for more information. 
 
@@ -19,19 +19,46 @@ The template is pre-loaded with placeholder texts. **Replace them with your own.
 1. **Copy the template to your own GitHub account.** Click the green **Use this template** button, then **Create a new repository**. Give it the name you want (short, no spaces). Keep it **Public**.
 2. **Publish it.** In your new repository: **Settings → Pages**. Under *Branch* choose **main**, then **Save**. After one or two minutes your site is live at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
 3. **Add your corpus.** Put your text files in the `corpus` folder and describe them in `_data/corpus.csv` (see below).
-4. **Write your essay.** Edit `index.md`: keep the headings, replace the text under each one.
+4. **Write your essay or story.** Edit `index.md`: keep the headings, replace the text under each one. Choose the shape with one word at the top of the file (see below).
 5. **Edit the settings**: Open `_config.yml` using GitHub (pen icon) or an editor of your choice and change the title, description and authors. **Edit only the text inside the quotation marks**.
 
 ## What is in the template
 
 | File or folder | What it is | Do you edit it? |
 |---|---|---|
-| `index.md` | The essay | Yes |
+| `index.md` | Your essay or story | Yes |
+| `_layouts/story.html` | Makes the scrolling story work | No |
 | `corpus.md` | The corpus page | Only the short description at the top |
 | `_data/corpus.csv` | The table that describes each text: your metadata | Yes |
 | `corpus/` | Your texts | Yes |
-| `figures/` | Images for the essay | Yes |
+| `figures/` | Images for the essay or story (PNG) | Yes |
 | `_config.yml` | Title, description and authors of the site | Once |
+
+## Choose a storytelling shape
+
+You write the same page (`index.md`) either way. Only the way it is shown changes, so you can switch at any time.
+
+- **Essay** (default): a normal page, read from top to bottom.
+- **Scrolling story**: your results unfold as the reader scrolls. Each figure stays fixed on one side of the screen while your text about it scrolls past, then the next figure takes its place. The introduction, method, limits and sources stay normal text above and below.
+
+To choose, open `index.md` and change the line at the top:
+
+- `layout: default` for the essay
+- `layout: story` for the scrolling story
+
+For the story to work, write each result like this, as in the template: the figure on its own line, then the caption in *italics* on the next line, then your text about it.
+
+```
+![What the figure shows, for people who cannot see it](figures/figure1.png)
+
+*Figure 1. The caption: which tool and which view produced it.*
+
+Your text about figure 1.
+```
+
+- The story starts at the first figure and ends at the next `##` heading after the last figure (in the template, *Limits*).
+- Figures must be images in the `figures` folder (PNG). Live Voyant panels are not supported.
+- On phones, and when the page is printed, the story is shown as a normal essay.
 
 ## Your corpus: one file per text
 

@@ -1,0 +1,112 @@
+---
+layout: default
+---
+{% comment %}
+Story shape. Uses the same Markdown as the essay (index.md).
+Turns the part of the page that holds figures into a scrolling story: each figure
+(an image, optionally followed by an italic caption line) stays fixed on one side
+while the text after it scrolls past. The story starts at the first figure and ends
+at the first level-2 heading (##) after the last figure. Everything before and after
+stays normal text. On narrow screens, when printing, or without JavaScript, the page
+is shown exactly like the essay.
+{% endcomment %}
+<style>
+  /* Wider page with the header on top, only for this layout */
+  div.wrapper { width: auto; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header, section, footer { float: none; position: static; width: auto; }
+  header { padding: 0; }
+  section > *:not(.scrolly) { max-width: 42em; }
+
+  .scrolly { display: flex; gap: 40px; align-items: flex-start; margin: 30px 0; }
+  .scrolly-figures { flex: 3; position: sticky; top: 10vh; height: 80vh; }
+  .scrolly-steps { flex: 2; }
+  .scrolly-figure { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column;
+    justify-content: center; opacity: 0; transition: opacity 0.4s; }
+  .scrolly-figure.active { opacity: 1; }
+  .scrolly-figure img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+  .scrolly-figure figcaption { font-size: 0.9em; color: #555; margin-top: 8px; }
+  .scrolly-step { min-height: 80vh; padding: 20px 0; opacity: 0.35; transition: opacity 0.4s;
+    display: flex; flex-direction: column; justify-content: center; }
+  .scrolly-step.active { opacity: 1; }
+  .scrolly-step .scrolly-own-figure { display: none; }
+
+  @media print, screen and (max-width: 800px) {
+    .scrolly { display: block; }
+    .scrolly-figures { display: none; }
+    .scrolly-step { min-height: 0; opacity: 1; display: block; }
+    .scrolly-step .scrolly-own-figure { display: block; }
+  }
+</style>
+
+{{ content }}
+
+<script>
+(function () {
+  var section = document.querySelector('section');
+  if (!section || !('IntersectionObserver' in window)) { return; }
+
+  var nodes = Array.prototype.slice.call(section.children);
+  var isFigure = function (n) {
+    return n.tagName === 'P' && n.querySelector('img') && n.textContent.trim() === '';
+  };
+  var isCaption = function (n) {
+    return n && n.tagName === 'P' && n.children.length === 1 &&
+      n.children[0].tagName === 'EM' && n.textContent.trim() === n.children[0].textContent.trim();
+  };
+
+  var figIdx = [];
+  nodes.forEach(function (n, i) { if (isFigure(n)) { figIdx.push(i); } });
+  if (figIdx.length === 0) { return; }
+
+  // The story ends at the first ## heading after the last figure
+  var end = nodes.length;
+  for (var j = figIdx[figIdx.length - 1] + 1; j < nodes.length; j++) {
+    if (nodes[j].tagName === 'H2') { end = j; break; }
+  }
+
+  var scrolly = document.createElement('div');
+  scrolly.className = 'scrolly';
+  var figures = document.createElement('div');
+  figures.className = 'scrolly-figures';
+  var steps = document.createElement('div');
+  steps.className = 'scrolly-steps';
+  scrolly.appendChild(figures);
+  scrolly.appendChild(steps);
+  section.insertBefore(scrolly, nodes[figIdx[0]]);
+
+  figIdx.forEach(function (start, k) {
+    var stop = k + 1 < figIdx.length ? figIdx[k + 1] : end;
+    var step = document.createElement('div');
+    step.className = 'scrolly-step';
+    step.dataset.index = k;
+
+    var figure = document.createElement('figure');
+    figure.className = 'scrolly-figure';
+    figure.appendChild(nodes[start].querySelector('img').cloneNode(true));
+    nodes[start].classList.add('scrolly-own-figure');
+    if (isCaption(nodes[start + 1])) {
+      var cap = document.createElement('figcaption');
+      cap.innerHTML = nodes[start + 1].children[0].innerHTML;
+      figure.appendChild(cap);
+      nodes[start + 1].classList.add('scrolly-own-figure');
+    }
+    figures.appendChild(figure);
+
+    for (var m = start; m < stop; m++) { step.appendChild(nodes[m]); }
+    steps.appendChild(step);
+  });
+
+  var setActive = function (k) {
+    Array.prototype.forEach.call(figures.children, function (f, i) { f.classList.toggle('active', i === k); });
+    Array.prototype.forEach.call(steps.children, function (s, i) { s.classList.toggle('active', i === k); });
+  };
+  setActive(0);
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { setActive(parseInt(e.target.dataset.index, 10)); }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  Array.prototype.forEach.call(steps.children, function (s) { observer.observe(s); });
+})();
+</script>

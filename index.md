@@ -1,5 +1,7 @@
 ---
 title: Essay
+# Storytelling shape: "default" for the essay, "story" for the scrolling story.
+layout: default
 ---
 
 [Essay](./) · [Corpus](corpus.html)
@@ -26,13 +28,13 @@ title: Essay
 
 > Present two or three results. For each one: a figure, a caption, and a paragraph saying what you see and what you think it means. Every figure needs alt text: the words inside the square brackets.
 
-![Placeholder: replace with a description of what figure 1 shows](figures/placeholder.svg)
+![Placeholder: replace with a description of what figure 1 shows](figures/figure1.png)
 
 *Figure 1. Replace this caption. Say which tool and which view produced the figure.*
 
 > Your interpretation of figure 1.
 
-![Placeholder: replace with a description of what figure 2 shows](figures/placeholder.svg)
+![Placeholder: replace with a description of what figure 2 shows](figures/figure2.png)
 
 *Figure 2. Replace this caption.*
 
