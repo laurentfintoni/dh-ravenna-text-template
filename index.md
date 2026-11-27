@@ -40,6 +40,12 @@ layout: default
 
 > Your interpretation of figure 2.
 
+![Placeholder: replace with a description of what figure 3 shows](figures/figure3.png)
+
+*Figure 3. Replace this caption.*
+
+> Your interpretation of figure 3.
+
 ## Limits
 
 > What can this analysis not tell you? Think about the size of the corpus, the quality of the transcriptions, and what counting words leaves out.
