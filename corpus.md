@@ -2,7 +2,7 @@
 title: Corpus
 ---
 
-[Essay](./) · [Corpus](corpus.html)
+[Essay](./) · [Corpus](corpus.html) · [About](about.html)
 
 # Corpus
 

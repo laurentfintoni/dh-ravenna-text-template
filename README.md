@@ -12,7 +12,13 @@ The CSV file located at `_data/corpus.csv` is your data table, which you must co
 
 You do not need anything else but you can absolutely add things if you want. Lesson 10 will offer some ideas. 
 
+⚠️⚠️
+
 The template is pre-loaded with placeholder texts. **Replace them with your own.**
+
+This README.md file will be copied with the template. You must **replace it with your own** before submitting your project! See the exam guidelines and slides for lessons 10-13. 
+
+⚠️⚠️
 
 ## How to use this template
 
@@ -29,6 +35,7 @@ The template is pre-loaded with placeholder texts. **Replace them with your own.
 | `index.md` | Your essay or story | Yes |
 | `_layouts/story.html` | Makes the scrolling story work | No |
 | `corpus.md` | The corpus page | Only the short description at the top |
+| `about.md` | The About page: your project documentation | Yes |
 | `_data/corpus.csv` | The table that describes each text: your metadata | Yes |
 | `corpus/` | Your texts | Yes |
 | `figures/` | Images for the essay or story (PNG) | Yes |
@@ -140,6 +147,17 @@ The words inside the square brackets are the **alt text**: describe what the fig
 | Accented letters look wrong | Save the file again with **UTF-8** encoding |
 | A figure does not appear | The file name in `index.md` must match the file in `figures` exactly, including capital letters |
 | Your changes do not appear | Wait two minutes, then reload the page while holding Shift |
+
+## Your About page
+
+Your site has a third page, **About**, linked in the menu at the top of every page (`Essay · Corpus · About`). Use it for your project documentation; the essay is for your analysis.
+
+1. Open `about.md` and click the pencil.
+2. **Keep the lines between the dashes at the top** (`---`, `title: ...`, `---`) and the menu line under them.
+3. Replace the sample sections with your own text, written in Markdown (as in lesson 03): `##` for a heading, `-` for a list, `[text](address)` for a link.
+4. Click **Commit changes**, wait two minutes, then reload `https://YOUR-USERNAME.github.io/YOUR-REPO/about.html` while holding Shift.
+
+Do not rename or move `about.md`.
 
 ## Don't forget! 
 

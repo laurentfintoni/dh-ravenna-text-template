@@ -4,7 +4,7 @@ title: Essay
 layout: default
 ---
 
-[Essay](./) · [Corpus](corpus.html)
+[Essay](./) · [Corpus](corpus.html) · [About](about.html)
 
 # Your essay title
 
