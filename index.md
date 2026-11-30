@@ -1,7 +1,7 @@
 ---
 title: Essay
 # Storytelling shape: "default" for the essay, "story" for the scrolling story.
-layout: default
+layout: story
 ---
 
 [Essay](./) · [Corpus](corpus.html) · [About](about.html)
