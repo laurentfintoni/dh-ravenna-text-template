@@ -6,7 +6,7 @@ title: Corpus
 
 # Corpus
 
-> Describe your corpus in two or three sentences. The table below is built automatically from the file `_data/corpus.csv`: edit that file, not this page.
+> Replace this with a short description of your corpus. The table below is built automatically from the file `_data/corpus.csv`: edit that file, not this page.
 
 {% assign txts = site.static_files | where_exp: "f", "f.path contains '/corpus/'" | where: "extname", ".txt" %}
 

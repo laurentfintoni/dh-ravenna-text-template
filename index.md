@@ -10,7 +10,7 @@ layout: default
 
 *{{ site.authors }}*
 
-> This page is a skeleton. Keep the headings, replace the text under each one, and delete these quoted notes when you are done.
+> This page is a skeleton. The headings are intended as a guide, they can be replaced or added to, but the structure should remain (question, corpus, methodlogy, findings, limitations). Replace the text under each one with yours, and delete these quoted notes when you are done.
 
 ## Research question
 
@@ -26,7 +26,7 @@ layout: default
 
 ## What the texts show
 
-> Present two or three results. For each one: a figure, a caption, and a paragraph saying what you see and what you think it means. Every figure needs alt text: the words inside the square brackets.
+> Present your results. For each one: a figure, a caption, and a paragraph saying what you see and what you think it means. Every figure needs alt text: the words inside the square brackets.
 
 ![Placeholder: replace with a description of what figure 1 shows](figures/figure1.png)
 
