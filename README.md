@@ -123,6 +123,10 @@ Small corrections can be made directly on GitHub.
 
 ## Analysing the corpus in Voyant
 
+To analyse your corpus in Voyant, you have two options: use the template's built-in Voyant link (see below) or simply manually upload the files to Voyant yourself. The template's built-in link is there to make it easier for me (and other people) to open your corpus without downloading the files. 
+
+To use the built-in link: 
+
 1. Open the **Corpus** page of your published site and click the Voyant link. This will open Voyant with the texts in your corpus folder. 
 2. Explore. Useful views to start with: *Cirrus* (word cloud), *Trends*, *Contexts*, *Summary*.
 3. To keep a view, use the export icon at the top right of its panel and choose **Export a PNG image**. Upload the image to the `figures` folder.
