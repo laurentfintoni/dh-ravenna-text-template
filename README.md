@@ -170,6 +170,7 @@ Do not rename or move `about.md`.
 ## Don't forget! 
 
 - Licenses for your materials. 
+- All the prototype requirements in the [guidelines](https://github.com/laurentfintoni/dh-ravenna-26-27/blob/main/exam_guidelines.md). 
 
 ## Credits and licence
 
